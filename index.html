@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121212">
+  <title>CodigoKidMusic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="CodigoKidMusic início"><span class="brand-mark">♫</span><span>CodigoKid<span class="brand-light">Music</span></span></a>
+      <nav class="main-nav">
+        <button class="nav-link active" data-view="home"><span>⌂</span> Início</button>
+        <button class="nav-link" data-view="search"><span>⌕</span> Buscar</button>
+        <button class="nav-link" data-view="library"><span>▤</span> Sua biblioteca</button>
+      </nav>
+      <div class="sidebar-section">
+        <div class="section-heading">SUA COLEÇÃO</div>
+        <button class="side-action" id="createPlaylist"><span class="plus">＋</span> Criar playlist</button>
+        <button class="side-action" data-view="liked"><span class="heart">♥</span> Músicas curtidas</button>
+      </div>
+      <div class="sidebar-note">
+        <div class="note-icon">♫</div>
+        <strong>Sua música, seu estilo.</strong>
+        <p>Encontre músicas, descubra artistas e monte suas playlists.</p>
+      </div>
+      <div class="sidebar-footer">CodigoKidMusic · 2026</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="history-buttons"><button aria-label="Voltar" id="backButton">‹</button><button aria-label="Avançar" id="forwardButton">›</button></div>
+        <div class="topbar-search" id="topSearch">
+          <span>⌕</span><input id="searchInput" type="search" placeholder="O que você quer ouvir?" autocomplete="off">
+          <button id="searchButton">Buscar</button>
+        </div>
+        <div class="profile-pill"><span class="profile-dot">C</span><span>Ouvinte</span></div>
+      </header>
+
+      <section class="content-view" id="homeView">
+        <div class="greeting-row"><div><p class="eyebrow">BEM-VINDO AO SEU SOM</p><h1>Boa música começa aqui.</h1><p class="subheading">Encontre suas favoritas ou descubra algo novo.</p></div></div>
+        <div class="hero-banner">
+          <div class="hero-copy"><span class="hero-tag">CODIGOKIDMUSIC</span><h2>Seu universo<br>musical.</h2><p>Pesquise, ouça e organize as músicas que fazem parte do seu dia.</p><button class="primary-button" id="heroSearch">Explorar músicas</button></div>
+          <div class="hero-art"><div class="vinyl"><div class="vinyl-center">♫</div></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div></div>
+        </div>
+        <div class="section-title-row"><div><p class="eyebrow">COMECE POR AQUI</p><h2>Acesso rápido</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card liked-quick" data-view="liked"><span class="quick-icon">♥</span><strong>Músicas curtidas</strong><span class="quick-arrow">↗</span></button>
+          <button class="quick-card search-quick" id="quickSearch"><span class="quick-icon">⌕</span><strong>Buscar músicas</strong><span class="quick-arrow">↗</span></button>
+          <button class="quick-card library-quick" data-view="library"><span class="quick-icon">▤</span><strong>Sua biblioteca</strong><span class="quick-arrow">↗</span></button>
+        </div>
+        <div class="section-title-row discover-heading"><div><p class="eyebrow">PARA VOCÊ</p><h2>Descubra músicas</h2></div><button class="text-button" id="popularSearch">Ver sugestões</button></div>
+        <div class="music-grid" id="suggestionGrid">
+          <button class="suggestion-card" data-query="hits pop internacionais"><div class="suggestion-art art-green">♫</div><strong>Hits internacionais</strong><span>Pop e sucessos</span></button>
+          <button class="suggestion-card" data-query="música brasileira popular"><div class="suggestion-art art-orange">♪</div><strong>Som brasileiro</strong><span>Brasil em destaque</span></button>
+          <button class="suggestion-card" data-query="lofi hip hop beats"><div class="suggestion-art art-purple">☾</div><strong>Lo-fi & relax</strong><span>Um momento tranquilo</span></button>
+          <button class="suggestion-card" data-query="rock classics"><div class="suggestion-art art-blue">♫</div><strong>Rock clássico</strong><span>Grandes guitarras</span></button>
+        </div>
+      </section>
+
+      <section class="content-view hidden" id="searchView">
+        <p class="eyebrow">PESQUISA</p><h1>Buscar músicas</h1>
+        <p class="subheading">Pesquise por música, artista ou banda no YouTube.</p>
+        <div class="large-search"><span>⌕</span><input id="largeSearchInput" type="search" placeholder="Ex.: nome da música ou artista"><button id="largeSearchButton">Pesquisar</button></div>
+        <div class="results-heading"><h2 id="resultsTitle">Sugestões</h2><span id="resultCount"></span></div>
+        <div class="results-list" id="resultsList"><div class="empty-state"><div>♫</div><strong>O que vamos ouvir?</strong><p>Digite uma música ou artista para começar.</p></div></div>
+      </section>
+
+      <section class="content-view hidden" id="libraryView">
+        <p class="eyebrow">COLEÇÃO PESSOAL</p><h1>Sua biblioteca</h1><p class="subheading">Suas músicas curtidas e playlists ficam salvas neste navegador.</p>
+        <div class="library-stats"><div><span id="libraryLikedCount">0</span><small>músicas curtidas</small></div><div><span id="libraryPlaylistCount">0</span><small>playlists</small></div></div>
+        <div class="section-title-row"><h2>Suas playlists</h2><button class="text-button" id="libraryCreate">＋ Criar playlist</button></div>
+        <div class="playlist-grid" id="playlistGrid"></div>
+      </section>
+
+      <section class="content-view hidden" id="likedView">
+        <div class="liked-header"><div class="liked-cover">♥</div><div><p class="eyebrow">PLAYLIST</p><h1>Músicas curtidas</h1><p class="subheading">As músicas que você marcou com um coração.</p><span id="likedMeta">0 músicas</span></div></div>
+        <div class="results-list" id="likedList"></div>
+      </section>
+      <footer class="page-footer">Feito para ouvir, descobrir e compartilhar música. <span>CodigoKidMusic</span></footer>
+    </main>
+  </div>
+
+  <div class="player-bar">
+    <div class="now-playing"><div class="now-cover" id="nowCover">♫</div><div class="now-text"><strong id="nowTitle">Escolha uma música</strong><span id="nowArtist">Sua próxima descoberta começa aqui</span></div><button class="like-button" id="nowLike" title="Curtir música">♡</button></div>
+    <div class="player-center"><div class="player-controls"><button id="shuffleButton" title="Aleatório">⤨</button><button id="previousButton" title="Anterior">|‹</button><button class="play-button" id="playPauseButton" title="Reproduzir">▶</button><button id="nextButton" title="Próxima">›|</button><button id="repeatButton" title="Repetir">↻</button></div><div class="progress-row"><span id="currentTime">0:00</span><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span id="duration">0:00</span></div></div>
+    <div class="player-extra"><span>🔊</span><input id="volumeControl" type="range" min="0" max="100" value="80" aria-label="Volume"></div>
+  </div>
+
+  <div class="youtube-stage" id="youtubeStage" aria-label="Player do YouTube"><div id="youtubePlayer"></div><button id="closePlayer" title="Fechar player">×</button></div>
+  <div class="toast-message" id="toastMessage" role="status"></div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="js/config.js"></script>
+  <script src="js/youtube.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
